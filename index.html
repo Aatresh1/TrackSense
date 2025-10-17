@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Track Sense</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Russo+One&display=swap');
+
+        :root {
+          --primary-color: #00ffff;
+          --secondary-color: #ff00ff;
+          --glow-color: #0ff;
+          --text-light: #f9f9f9;
+          --text-dark: #111;
+        }
+
+        body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #121214;  /* sleek dark gray-black color */
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background 0.5s, color 0.5s;
+}
+
+
+        #logo {
+          position: fixed;
+          top: 32px;
+          right: 32px;
+          z-index: 1001;
+          background: rgba(0,0,0,0.7);
+          border-radius: 18px;
+          padding: 10px 16px 2px 16px;
+          box-shadow: 0 0 25px var(--glow-color);
+          width: 120px;
+          pointer-events: none;
+        }
+        #logo img {
+          width: 100%;
+          height: auto;
+          display: block;
+        }
+
+        body.light-mode {
+          background: linear-gradient(135deg, #a4e3f6, #f6a4e3);
+          color: var(--text-dark);
+        }
+
+        header {
+          font-family: 'Russo One', sans-serif;
+          font-size: 4rem;
+          font-weight: 400;
+          text-align: center;
+          margin: 4rem 1rem 1rem;
+          color: transparent;
+          background: linear-gradient(270deg, #00ffff, #ff00ff, #00ffff);
+          background-size: 600% 600%;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: gradientMove 8s ease infinite;
+          text-shadow:
+            0 0 8px var(--primary-color),
+            0 0 20px var(--secondary-color);
+          user-select: none;
+        }
+
+        @keyframes gradientMove {
+          0% {background-position: 0% 50%;}
+          50% {background-position: 100% 50%;}
+          100% {background-position: 0% 50%;}
+        }
+
+        /* Subtitle style - small tagline */
+        header + p {
+          text-align: center;
+          font-size: 1.25rem;
+          font-weight: 600;
+          color: var(--secondary-color);
+          text-shadow: 0 0 6px #ff00ffaa;
+          margin-top: -8px;
+          letter-spacing: 1.2px;
+        }
+
+        /* Mission box */
+        #mission-research {
+          font-family: 'Poppins', sans-serif;
+          background: rgba(0,0,0,0.85);
+          border-radius: 15px;
+          padding: 2rem 2.4rem;
+          max-width: 900px;
+          margin: 3rem auto 4rem;
+          box-shadow:
+            0 0 20px var(--primary-color),
+            inset 0 0 10px var(--secondary-color);
+          color: var(--text-light);
+          font-size: 1.1rem;
+          line-height: 1.8em;
+          position: relative;
+        }
+
+        #mission-research::before {
+          content: '💡';
+          font-size: 3rem;
+          position: absolute;
+          top: 10px;
+          left: 20px;
+          color: var(--secondary-color);
+          text-shadow: 0 0 10px var(--secondary-color);
+        }
+
+        #mission-research b {
+          text-decoration: underline;
+          color: var(--primary-color);
+          font-weight: bold;
+          font-size: 1.3rem;
+        }
+
+        /* Buttons */
+        button, .button-survey {
+          cursor: pointer;
+          user-select: none;
+          border-radius: 40px;
+          font-weight: 900;
+          padding: 1em 2.5em;
+          font-size: 1.15em;
+          letter-spacing: 1.75px;
+          outline: none;
+          color: white;
+        }
+
+        .button-survey {
+          background: linear-gradient(130deg, #ff00cc 50%, #00ffff 95%);
+          box-shadow: 0 0 45px #00ffff, 0 0 55px #ff00ff;
+          border: 2px solid #ff00ff;
+          transition: 0.3s ease all;
+          animation: pulseGlow 3s infinite;
+        }
+        .button-survey:hover {
+          background: linear-gradient(130deg, #00ffff 20%, #ff00cc 95%);
+          box-shadow: 0 0 60px #ff0fff, 0 0 90px #00ffff;
+          transform: scale(1.12) rotate(1.5deg);
+        }
+
+        button:not(.button-survey) {
+          background: linear-gradient(135deg, #3333ff, #ff00cc);
+          box-shadow: 0 0 25px #00ffff;
+          transition: 0.25s ease all;
+        }
+
+        button:not(.button-survey):hover {
+          background: linear-gradient(135deg, #00ffff, #ff00ff);
+          box-shadow: 0 0 50px #ff00ff;
+          transform: scale(1.12);
+        }
+
+        /* Sections */
+        section {
+          max-width: 900px;
+          margin: 1rem auto 2rem;
+          padding: 2.2rem 1.8rem;
+          border-radius: 25px;
+          background: rgba(0, 0, 0, 0.85);
+          box-shadow:
+            0 0 30px var(--primary-color),
+            inset 0 0 15px var(--secondary-color);
+          color: var(--text-light);
+        }
+
+        /* Highlights in lists */
+        ul {
+          text-shadow: 0 0 5px #0ff;
+        }
+        li {
+          margin: 0.7em 0;
+          font-weight: bold;
+        }
+
+        /* Header and mission icons */
+        .icon {
+          margin-right: 10px;
+          vertical-align: middle;
+          filter: drop-shadow(0 0 3px var(--secondary-color));
+        }
+
+        /* Video styling */
+        video {
+          display: block;
+          width: 85%;
+          max-width: 650px;
+          margin: 1em auto 2rem;
+          border-radius: 16px;
+          box-shadow: 0 0 40px var(--primary-color);
+          cursor: pointer;
+          transition: transform 0.3s ease;
+        }
+        video:hover {
+          transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+          text-align: center;
+          font-size: 0.9rem;
+          padding: 2em 1em;
+          color: #bbb;
+          background: linear-gradient(45deg, #000, #111);
+          letter-spacing: 0.9px;
+        }
+
+        /* Mode toggle */
+        #modeToggle {
+          position: fixed;
+          top: 22px;
+          right: 170px;
+          width: 60px;
+          height: 60px;
+          font-size: 28px;
+          border-radius: 50%;
+          background: linear-gradient(45deg, #00ffff, #ff00ff);
+          box-shadow: 0 0 25px var(--primary-color);
+          cursor: pointer;
+          border: none;
+          color: white;
+          transition: 0.5s ease;
+          user-select: none;
+          z-index: 1100;
+        }
+        #modeToggle:hover {
+          box-shadow: 0 0 50px var(--secondary-color);
+          transform: rotate(360deg);
+        }
+
+        @keyframes pulseGlow {
+          0%, 100% { box-shadow: 0 0 15px var(--glow-color); }
+          50% { box-shadow: 0 0 40px var(--secondary-color); }
+        }
+
+        @media (max-width: 768px) {
+          section {
+            margin: 1rem 1rem 2rem 1rem;
+            padding: 1.8rem 1.5rem;
+          }
+          video {
+            width: 100%;
+          }
+          header {
+            font-size: 3rem;
+            padding: 4.5rem 1rem 1rem;
+          }
+          #modeToggle {
+            top: 18px;
+            right: 110px;
+          }
+          #logo {
+            top: 12px;
+            right: 12px;
+            width: 90px;
+            padding: 8px 12px 2px 12px;
+          }
+        }
+    </style>
+</head>
+<body>
+
+<div id="logo">
+    <img src="logo.png" alt="Track Sense Logo" />
+</div>
+
+<button id="modeToggle" aria-label="Toggle dark and light mode">☀️</button>
+
+<header>TRACK SENSE</header>
+<p>Innovative Technology for Safer Wildlife & Railways</p>
+
+<section id="mission-research">
+    <div>
+        <span class="icon" style="font-size: 2.25rem;">🦌</span>
+        <b>A smart sensor-based system to detect and deter animals near railway tracks, preventing collisions.</b>
+    </div>
+    <br>
+
+    <div><span class="icon" style="font-size: 1.7rem;">🛰️</span><b>Input Parameters:</b></div>
+    <ul>
+        <li>LORA Module - (Sending and receiving signals)</li>
+        <li>Lidar (motion + distance detection of the animal)</li>
+        <li>Power supply (5V via battery or adapter)</li>
+        <li>Raspberry Pi model 5 – <span style="color: #fddb3a;">Real life implementation</span></li>
+        <li>Environmental conditions (affects sensor reliability, IP67/68 enclosures recommended)</li>
+    </ul>
+
+    <div><span class="icon" style="font-size: 1.7rem;">🔊</span><b>Output Parameters:</b></div>
+    <ul>
+        <li>Buzzer Activation (infrasonic sound to attract animals)</li>
+        <li>Visual Alert (optional: LED or signal for monitoring)</li>
+        <li>Data Transmission (for logging or remote alerts)</li>
+        <li>Reduced animal presence on track (indirect outcome)</li>
+    </ul>
+</section>
+
+<section>
+    <h2>How It Works</h2>
+    <p>
+        The system uses a <strong>transmitter circuit</strong> mounted on trains that continuously sends signals.
+        Along the track, a <strong>receiver circuit</strong> detects the train’s signal within range.
+        If LiDAR detects animals nearby, an <strong>infrasonic buzzer</strong> is triggered to safely scare animals away from the tracks.
+    </p>
+    <video controls preload="metadata" title="Animated Deer Story Demonstration">
+        <source src="Animated Deer story.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+    </video>
+</section>
+
+<section>
+    <h2>Innovation Highlights</h2>
+    <ul>
+        <li>AI-assisted real-time detection</li>
+        <li>Eco-friendly, humane animal deterrent</li>
+        <li>Low power, easily deployable receivers</li>
+        <li>Instant GSM alerts for train operators</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Research and Demo</h2>
+    <button class="button-survey" onclick="window.open('survey.html', '_blank')">Research Survey</button>
+    <button onclick="showPrototypeVideo()">Run Demo</button>
+    <button onclick="window.open('simulation.html', '_blank')">Simulate Alert</button>
+</section>
+
+<!-- Modal for demo prototype video -->
+<div id="demoModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#000c;z-index:1500;justify-content:center;align-items:center;">
+    <div style="background:#111;padding:1.5em 2em;border-radius:20px;box-shadow:0 0 40px #0ff;position:relative;max-width:90vw;">
+        <button onclick="closeDemoModal()" style="position:absolute;top:-20px;right:-20px;background:#ff0066;color:#fff;border:none;font-size:2em;border-radius:50%;width:48px;height:48px;cursor:pointer;">&times;</button>
+        <video controls preload="metadata" autoplay style="max-width:80vw;max-height:70vh;border-radius:12px;box-shadow:0 0 20px #0ff;">
+            <source src="prototype.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+        </video>
+        <div style="color:#fff;text-align:center;font-size:1.1em;margin:1em 0 0 0;">Train Track Animal Prevention Prototype</div>
+    </div>
+</div>
+
+<footer>
+    © 2025 Train Safety Innovations | Built with ❤️ for smarter railways
+</footer>
+
+<script>
+    // Light/dark mode toggle
+    const modeToggle = document.getElementById('modeToggle');
+    modeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      modeToggle.textContent = document.body.classList.contains('light-mode') ? '🌙' : '☀️';
+    });
+
+    // Demo prototype video modal logic
+    function showPrototypeVideo() {
+      document.getElementById('demoModal').style.display = "flex";
+    }
+    function closeDemoModal() {
+      document.getElementById('demoModal').style.display = "none";
+    }
+</script>
+<!-- Place this at end of body in your index.html -->
+
+<style>
+    #chatbot {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 320px;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 0 15px #00ffff;
+      border-radius: 15px;
+      background: #111a;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      z-index: 2000;
+    }
+    #chatbot-header {
+      padding: 12px;
+      font-weight: 700;
+      font-size: 1.3em;
+      background: linear-gradient(90deg,#00ffff,#ff00ff);
+      border-radius: 15px 15px 0 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    #chatbot-messages {
+      padding: 10px;
+      height: 280px;
+      overflow-y: auto;
+      flex-grow: 1;
+      background: #222a3a;
+    }
+    .chatbot-message {
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      max-width: 75%;
+      word-wrap: break-word;
+    }
+    .user-msg {
+      background-color: #00ffffcc;
+      align-self: flex-end;
+      color: #000;
+    }
+    .bot-msg {
+      background-color: #ff00ffcc;
+      align-self: flex-start;
+    }
+    #chatbot-input {
+      background: #111a;
+      border: none;
+      outline: none;
+      padding: 10px;
+      border-radius: 0 0 15px 15px;
+      font-size: 1.1em;
+      color: white;
+    }
+</style>
+
+<div id="chatbot">
+    <div id="chatbot-header">Chat with Track Sense</div>
+    <div id="chatbot-messages"></div>
+    <input id="chatbot-input" type="text" autocomplete="off" placeholder="Ask me anything..." />
+</div>
+
+<script>
+    const chatbotHeader = document.getElementById('chatbot-header');
+    const chatbot = document.getElementById('chatbot');
+    const chatbotMessages = document.getElementById('chatbot-messages');
+    const chatbotInput = document.getElementById('chatbot-input');
+
+    chatbotHeader.addEventListener('click', () => {
+      if (chatbotMessages.style.display === 'none') {
+        chatbotMessages.style.display = 'block';
+        chatbotInput.style.display = 'block';
+      } else {
+        chatbotMessages.style.display = 'none';
+        chatbotInput.style.display = 'none';
+      }
+    });
+
+    chatbotMessages.style.display = 'none';
+    chatbotInput.style.display = 'none';
+
+    const answers = {
+      'what is track sense': 'Track Sense is a smart sensor-based system to detect and deter animals near railway tracks, preventing collisions.',
+      'how does it work': 'It uses LORA modules for signal transmission and LiDAR to detect animals. An infrasonic buzzer scares animals away safely.',
+      'what are input parameters': 'Inputs include LORA modules, LiDAR, power supply, Raspberry Pi model 5, and environmental conditions with enclosures.',
+      'what are output parameters': 'Outputs include buzzer activation, visual alerts, data transmission, and reduced animal presence on tracks.',
+      'who developed this': 'Track Sense is developed by Train Safety Innovations with focus on wildlife conservation and railway safety.',
+      'help': 'You can ask about how the system works, inputs, outputs, or its benefits.'
+    };
+
+    function addMessage(text, className) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      div.className = 'chatbot-message ' + className;
+      chatbotMessages.appendChild(div);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    chatbotInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && chatbotInput.value.trim()) {
+        addMessage(chatbotInput.value.trim(), 'user-msg');
+        const question = chatbotInput.value.trim().toLowerCase();
+        chatbotInput.value = '';
+        const answer = answers[question] || "Sorry, I don't understand that. Please ask about Track Sense or say 'help'.";
+        setTimeout(() => addMessage(answer, 'bot-msg'), 800);
+      }
+    });
+</script>
+
+
+</body>
+</html>

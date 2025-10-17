@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research Survey - Track Sense</title>
+  <style>
+    body {
+      background: linear-gradient(120deg, #145640 60%, #312954 100%);
+      color: #f4f4f4;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #logo {
+      margin-top: 28px;
+      margin-bottom: 10px;
+      width: 120px;
+      background: rgba(0,0,0,0.70);
+      border-radius: 18px;
+      box-shadow: 0 0 20px #0ff;
+      padding: 8px 16px 2px 16px;
+    }
+    #logo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .survey-container {
+      background: rgba(0,0,0,0.66);
+      border-radius: 18px;
+      box-shadow: 0 0 30px #2be6d7;
+      padding: 2.5em 2em 2em 2em;
+      max-width: 620px;
+      margin: 2.5em 0 2em 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    h1, .survey-header {
+      text-align: center;
+      color: #00ffd7;
+      font-size: 2.2rem;
+      text-shadow: 0 0 10px #24d6ff;
+      margin-bottom: 1em;
+      font-weight: 900;
+    }
+
+    .survey-info {
+      margin-bottom:2.5em;
+      line-height:1.7;
+      background: #0c2338b8;
+      border-radius:12px;
+      padding:1.1em 1.2em 1.4em 1.2em;
+      color:#e2fdf4;
+      font-size:1.05em;
+      box-shadow:0 0 13px #00ffd7b3;
+    }
+    .survey-info b { color: #17d174; }
+    .survey-info .table-section { margin:1em 0 0 0; }
+    .survey-info table {
+      background:#091a30;color:#9fe4ff;border-radius:8px;padding:0.6em 1em;font-size:1em;border-collapse:collapse;width:100%;margin-top:.6em;
+    }
+    .survey-info th, .survey-info td {padding:4px 10px;border:1px solid #227;text-align:left;font-size:0.96em;}
+    .survey-info th {color:#6de1ff;background:#142b44;}
+    .survey-info hr {border-top:1px solid #227;margin:1em 0;}
+    .survey-info .highlight {color:#d4c813;font-weight:600;}
+    .survey-info .blue {color:#1983e6;}
+    label {
+      font-weight: 600;
+      margin: 1em 0 0.4em 0;
+      color: #afefff;
+      display: block;
+    }
+    input, textarea, select {
+      width: 100%;
+      font-size: 1.03em;
+      padding: 0.7em;
+      border-radius: 7px;
+      border: none;
+      margin-bottom: 1.2em;
+      background: #1d2938;
+      color: #e6fffc;
+    }
+    .survey-btn {
+      padding: 1em 2em;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.17em;
+      font-weight: bold;
+      background: linear-gradient(120deg, #00bfff, #ff00cc 100%);
+      color: #fff;
+      box-shadow: 0 0 20px #00bfff, 0 0 44px #ff00cc;
+      cursor: pointer;
+      transition: .22s filter, .22s transform;
+      margin-top: 1em;
+      animation: blinkShadow 2s infinite alternate;
+    }
+    .survey-btn:hover {
+      filter: brightness(1.2);
+      transform: scale(1.06);
+      background: linear-gradient(120deg, #ff00cc, #00bfff 100%);
+    }
+    @keyframes blinkShadow {
+      0% { box-shadow: 0 0 20px #00bfff,0 0 44px #ff00cc; }
+      100% { box-shadow: 0 0 8px #00ffd7,0 0 20px #ff00cc; }
+    }
+    .thank-you {
+      font-size: 1.3em;
+      color: #e6ff72;
+      text-align: center;
+      margin: 2em 0 1em 0;
+      display: none;
+    }
+    @media (max-width: 700px) {
+      .survey-container {padding:1.1em 0.2em;}
+      #logo {width:72px;}
+      .survey-header {font-size:1.4em;}
+    }
+  </style>
+</head>
+<body>
+<div id="logo">
+  <img src="logo.png" alt="Track Sense Logo" />
+</div>
+<div class="survey-header">Research Survey</div>
+<div class="survey-container">
+  <div class="survey-info">
+    <b>Study conducted in Banff &amp; Yoho National Parks, Canada.<br>
+      Railway tracks, roads, and wildlife mortality sites mapped (1995–2018).</b><br>
+    Data collected using handheld GPS for three mammal guilds:<br>
+    &bull; Carnivores (red circles)<br>
+    &bull; Bears (green triangles)<br>
+    &bull; Ungulates (blue diamonds)<br>
+    Findings highlight spatial correlation between railways and wildlife deaths.<br>
+    Provides insights for reducing train-wildlife collisions and conserving ecosystems.
+    <hr>
+    <span class="blue" style="font-weight:600;">This is not a challenge for one nation alone, but a global concern. While conservation agencies work tirelessly to protect wildlife, countless animals continue to perish in tragic train collisions. This paradox calls for urgent, decisive, and effective solutions that move beyond superficial measures and place our responsibility firmly on safeguarding these charmed-eyed creatures.</span>
+    <br><br>
+    <span class="highlight">
+        This is very ironical as one side of the Forest Department is immersed in saving the jewel lives of animals while on the other side animals are brutally killed by trains overhauling and mauling them to death. Hence a very powerful, intuitive solution has to step in which doesn’t beat around the bush and makes sure the ball stays in our court i.e. saving the lives of these magnificent mesmerizing bodies.
+      </span>
+    <hr>
+    <span class="blue">
+      Table given below: Number of elephant signs (see text for list) recorded in different sectors along the railway track in northern West Bengal (Siliguri Junction–Alipurduar Junction); see Fig. 10.7 for locations of stations footprints, track signs, feeding signs found along the railway track. For point data, the kernel density is a nonparametric method of estimating the probability density function of a random variable that calculates the density of point features around each output raster cell with a smoothly curved surface fitted over each point. Estimates were based on the Silverman (1986) quartic kernel function. The output cell size and search radius were taken as for the “susceptibility map.”
+      </span>
+    <div class="table-section">
+      <table>
+        <tr><th>From (sector station)</th><th>To (sector station)</th><th>Distance (km)</th><th>Signs/km</th></tr>
+        <tr><td>Siliguri Junction</td><td>Bagrakote</td><td>33</td><td>7.7</td></tr>
+        <tr><td>Bagrakote</td><td>Chalsa</td><td>22</td><td>0.8</td></tr>
+        <tr><td>Chalsa</td><td>Dalgaon</td><td>46</td><td>4.4</td></tr>
+        <tr><td>Dalgaon</td><td>Hasimara</td><td>25</td><td>3.5</td></tr>
+        <tr><td>Hasimara</td><td>Alipurduar Junction</td><td>35</td><td>5.9</td></tr>
+      </table>
+    </div>
+  </div>
+  <form id="surveyForm" autocomplete="off">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required />
+
+    <label for="role">Are you a:</label>
+    <select id="role" name="role">
+      <option value="student">Student</option>
+      <option value="researcher">Researcher</option>
+      <option value="railway-employee">Railway Employee</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label for="interest">How important is wildlife safety on railways?</label>
+    <select id="interest" name="interest" required>
+      <option value="high">Extremely Important</option>
+      <option value="medium">Important</option>
+      <option value="low">Less Important</option>
+    </select>
+
+    <label for="feedback">Any suggestions for improving animal detection and deterrence on tracks?</label>
+    <textarea id="feedback" name="feedback" rows="4"></textarea>
+
+    <button type="submit" class="survey-btn">Submit Survey</button>
+    <div class="thank-you" id="thankYouMsg">Thank you for your valuable feedback!</div>
+  </form>
+</div>
+<script>
+  document.getElementById("surveyForm").onsubmit = function (e) {
+    e.preventDefault();
+    document.getElementById("thankYouMsg").style.display = "block";
+  };
+</script>
+</body>
+</html>
