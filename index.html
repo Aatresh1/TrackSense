@@ -9,35 +9,80 @@
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Russo+One&display=swap');
 
         :root {
-          --primary-color: #00ffff;
-          --secondary-color: #ff00ff;
-          --glow-color: #0ff;
-          --text-light: #f9f9f9;
-          --text-dark: #111;
+          --primary-green: #226c36;
+          --primary-brown: #7c4a21;
+          --accent-light: #efeadd;
+          --accent-soft: #a9927d;
+          --text-dark: #181810;
         }
 
         body {
-  margin: 0;
-  font-family: 'Poppins', sans-serif;
-  background: #121214;  /* sleek dark gray-black color */
-  color: var(--text-light);
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  transition: background 0.5s, color 0.5s;
-}
+          background: var(--accent-light);
+          color: var(--primary-brown);
+          font-family: 'Poppins', sans-serif;
+          min-height: 100vh;
+          margin: 0;
+          transition: background 0.35s, color 0.35s;
+          overflow-x: hidden;
+        }
 
+        body.dark-mode {
+          background: #181810;
+          color: #e8e4d9;
+        }
+
+        .sparkle-layer {
+          position: fixed;
+          bottom: 0; left: 0;
+          width: 100vw; height: 100vh;
+          pointer-events: none;
+          overflow: visible;
+          z-index: 0;
+          display: none;
+        }
+        body.dark-mode .sparkle-layer { display: block; }
+
+        .sparkle {
+          position: absolute;
+          width: 4px; height: 4px;
+          border-radius: 50%;
+          background: radial-gradient(circle, #ffeab3 0%, #cfe78a 70%, transparent 100%);
+          opacity: 0.85;
+          pointer-events: none;
+          animation: sparkleUp 3.5s infinite ease-in;
+        }
+
+        @keyframes sparkleUp {
+          0% {
+            bottom: 0;
+            transform: scale(0.3) translateY(0);
+            opacity: 0;
+          }
+          30% {
+            opacity: 1;
+            transform: scale(1) translateY(-15vh);
+          }
+          70% {
+            opacity: 0.7;
+            transform: scale(1.3) translateY(-40vh);
+          }
+          100% {
+            bottom: 100vh;
+            opacity: 0;
+            transform: scale(0.6) translateY(-60vh);
+          }
+        }
 
         #logo {
           position: fixed;
           top: 32px;
           right: 32px;
           z-index: 1001;
-          background: rgba(0,0,0,0.7);
+          background: var(--accent-soft);
           border-radius: 18px;
           padding: 10px 16px 2px 16px;
-          box-shadow: 0 0 25px var(--glow-color);
           width: 120px;
+          box-shadow: 0 0 10px var(--primary-green);
           pointer-events: none;
         }
         #logo img {
@@ -46,222 +91,250 @@
           display: block;
         }
 
-        body.light-mode {
-          background: linear-gradient(135deg, #a4e3f6, #f6a4e3);
-          color: var(--text-dark);
-        }
-
         header {
           font-family: 'Russo One', sans-serif;
           font-size: 4rem;
-          font-weight: 400;
           text-align: center;
           margin: 4rem 1rem 1rem;
           color: transparent;
-          background: linear-gradient(270deg, #00ffff, #ff00ff, #00ffff);
-          background-size: 600% 600%;
+          background: linear-gradient(90deg, var(--primary-brown) 40%, var(--primary-green) 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
-          animation: gradientMove 8s ease infinite;
-          text-shadow:
-            0 0 8px var(--primary-color),
-            0 0 20px var(--secondary-color);
           user-select: none;
         }
 
-        @keyframes gradientMove {
-          0% {background-position: 0% 50%;}
-          50% {background-position: 100% 50%;}
-          100% {background-position: 0% 50%;}
-        }
-
-        /* Subtitle style - small tagline */
         header + p {
           text-align: center;
           font-size: 1.25rem;
           font-weight: 600;
-          color: var(--secondary-color);
-          text-shadow: 0 0 6px #ff00ffaa;
+          color: var(--primary-green);
+          text-shadow: 0 1px 4px var(--accent-soft);
           margin-top: -8px;
           letter-spacing: 1.2px;
         }
 
-        /* Mission box */
-        #mission-research {
-          font-family: 'Poppins', sans-serif;
-          background: rgba(0,0,0,0.85);
-          border-radius: 15px;
-          padding: 2rem 2.4rem;
-          max-width: 900px;
-          margin: 3rem auto 4rem;
-          box-shadow:
-            0 0 20px var(--primary-color),
-            inset 0 0 10px var(--secondary-color);
-          color: var(--text-light);
-          font-size: 1.1rem;
-          line-height: 1.8em;
-          position: relative;
-        }
-
-        #mission-research::before {
-          content: '💡';
-          font-size: 3rem;
-          position: absolute;
-          top: 10px;
-          left: 20px;
-          color: var(--secondary-color);
-          text-shadow: 0 0 10px var(--secondary-color);
-        }
-
-        #mission-research b {
-          text-decoration: underline;
-          color: var(--primary-color);
-          font-weight: bold;
-          font-size: 1.3rem;
-        }
-
-        /* Buttons */
-        button, .button-survey {
-          cursor: pointer;
-          user-select: none;
-          border-radius: 40px;
-          font-weight: 900;
-          padding: 1em 2.5em;
-          font-size: 1.15em;
-          letter-spacing: 1.75px;
-          outline: none;
-          color: white;
-        }
-
-        .button-survey {
-          background: linear-gradient(130deg, #ff00cc 50%, #00ffff 95%);
-          box-shadow: 0 0 45px #00ffff, 0 0 55px #ff00ff;
-          border: 2px solid #ff00ff;
-          transition: 0.3s ease all;
-          animation: pulseGlow 3s infinite;
-        }
-        .button-survey:hover {
-          background: linear-gradient(130deg, #00ffff 20%, #ff00cc 95%);
-          box-shadow: 0 0 60px #ff0fff, 0 0 90px #00ffff;
-          transform: scale(1.12) rotate(1.5deg);
-        }
-
-        button:not(.button-survey) {
-          background: linear-gradient(135deg, #3333ff, #ff00cc);
-          box-shadow: 0 0 25px #00ffff;
-          transition: 0.25s ease all;
-        }
-
-        button:not(.button-survey):hover {
-          background: linear-gradient(135deg, #00ffff, #ff00ff);
-          box-shadow: 0 0 50px #ff00ff;
-          transform: scale(1.12);
-        }
-
-        /* Sections */
         section {
           max-width: 900px;
           margin: 1rem auto 2rem;
           padding: 2.2rem 1.8rem;
           border-radius: 25px;
-          background: rgba(0, 0, 0, 0.85);
-          box-shadow:
-            0 0 30px var(--primary-color),
-            inset 0 0 15px var(--secondary-color);
-          color: var(--text-light);
+          background: #efe8df;
+          box-shadow: 0 0 10px var(--accent-soft);
+          color: var(--primary-brown);
+        }
+        body.dark-mode section {
+          background: #232016;
+          color: #e1e3b5;
+          box-shadow: 0 0 20px var(--primary-green);
         }
 
-        /* Highlights in lists */
-        ul {
-          text-shadow: 0 0 5px #0ff;
+        #mission-research {
+          background: #e3d5bc;
+          border-radius: 15px;
+          padding: 2rem 2.4rem;
+          max-width: 900px;
+          margin: 3rem auto 4rem;
+          box-shadow: 0 0 10px var(--primary-green);
+          font-size: 1.1rem;
+          line-height: 1.8em;
+          color: var(--primary-green);
+          position: relative;
         }
-        li {
-          margin: 0.7em 0;
+        body.dark-mode #mission-research {
+          background: #29371f;
+          color: #cbf697;
+          box-shadow: 0 0 15px #90ba70;
+        }
+
+        #mission-research b {
+          text-decoration: underline dotted var(--primary-brown);
+          color: var(--primary-brown);
           font-weight: bold;
+          font-size: 1.11rem;
         }
 
-        /* Header and mission icons */
-        .icon {
-          margin-right: 10px;
-          vertical-align: middle;
-          filter: drop-shadow(0 0 3px var(--secondary-color));
-        }
+        .icon { color: var(--primary-green); }
 
-        /* Video styling */
-        video {
-          display: block;
-          width: 85%;
-          max-width: 650px;
-          margin: 1em auto 2rem;
-          border-radius: 16px;
-          box-shadow: 0 0 40px var(--primary-color);
+        /* Buttons */
+        button, .button-survey {
           cursor: pointer;
-          transition: transform 0.3s ease;
+          user-select: none;
+          border-radius: 20px;
+          font-weight: 700;
+          padding: 0.5em 1.5em;
+          font-size: 0.85em;
+          letter-spacing: 1.25px;
+          outline: none;
+          border: none;
+          color: white;
         }
-        video:hover {
+
+        .button-survey {
+          background: linear-gradient(120deg, var(--primary-green) 70%, var(--primary-brown) 100%);
+          box-shadow: 0 0 12px var(--primary-brown);
+          transition: 0.25s ease all;
+        }
+        .button-survey:hover {
+          background: linear-gradient(120deg, var(--primary-brown) 58%, var(--primary-green) 100%);
+          box-shadow: 0 0 18px var(--primary-green);
           transform: scale(1.05);
         }
 
-        /* Footer */
-        footer {
-          text-align: center;
-          font-size: 0.9rem;
-          padding: 2em 1em;
-          color: #bbb;
-          background: linear-gradient(45deg, #000, #111);
-          letter-spacing: 0.9px;
+        button:not(.button-survey) {
+          background: linear-gradient(120deg, var(--primary-green) 70%, var(--primary-brown) 100%);
+          box-shadow: 0 0 12px var(--primary-brown);
+          transition: 0.25s ease all;
+        }
+
+        button:not(.button-survey):hover {
+          background: linear-gradient(120deg, var(--primary-brown) 58%, var(--primary-green) 100%);
+          box-shadow: 0 0 18px var(--primary-green);
+          transform: scale(1.05);
+        }
+
+        /* Video */
+        video {
+          display: block;
+          width: 75%;
+          max-width: 420px;
+          min-width: 240px;
+          margin: 1em auto 2rem auto;
+          border-radius: 12px;
+          box-shadow: 0 0 14px var(--primary-green);
+          cursor: pointer;
+          transition: transform 0.28s;
+        }
+        video:hover { transform: scale(1.04); }
+
+        @media (max-width: 700px) {
+          video { width: 95vw; max-width: 98vw; min-width: 0; }
+          #logo { width: 70px; padding: 3px 6px;}
         }
 
         /* Mode toggle */
         #modeToggle {
           position: fixed;
-          top: 22px;
-          right: 170px;
-          width: 60px;
-          height: 60px;
-          font-size: 28px;
+          top: 18px;
+          right: 98px;
+          width: 38px;
+          height: 38px;
+          font-size: 17px;
           border-radius: 50%;
-          background: linear-gradient(45deg, #00ffff, #ff00ff);
-          box-shadow: 0 0 25px var(--primary-color);
-          cursor: pointer;
-          border: none;
+          background: linear-gradient(120deg, #a9927d, var(--primary-green));
+          box-shadow: 0 0 12px var(--primary-brown);
           color: white;
-          transition: 0.5s ease;
-          user-select: none;
+          transition: 0.4s;
           z-index: 1100;
+          border: none;
+          user-select: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
         #modeToggle:hover {
-          box-shadow: 0 0 50px var(--secondary-color);
+          box-shadow: 0 0 24px var(--primary-green);
           transform: rotate(360deg);
         }
 
-        @keyframes pulseGlow {
-          0%, 100% { box-shadow: 0 0 15px var(--glow-color); }
-          50% { box-shadow: 0 0 40px var(--secondary-color); }
+        footer {
+          text-align: center;
+          font-size: 0.88rem;
+          padding: 1.4em 1em;
+          color: #8f5624;
+          background: #efeadd;
+          letter-spacing: 0.8px;
         }
 
-        @media (max-width: 768px) {
-          section {
-            margin: 1rem 1rem 2rem 1rem;
-            padding: 1.8rem 1.5rem;
-          }
-          video {
-            width: 100%;
-          }
-          header {
-            font-size: 3rem;
-            padding: 4.5rem 1rem 1rem;
-          }
-          #modeToggle {
-            top: 18px;
-            right: 110px;
-          }
-          #logo {
-            top: 12px;
-            right: 12px;
-            width: 90px;
-            padding: 8px 12px 2px 12px;
-          }
+        /* Chatbot Popup */
+        #chatbot-toggle {
+          position: fixed;
+          bottom: 30px;
+          right: 30px;
+          width: 60px;
+          height: 60px;
+          font-size: 30px;
+          border-radius: 50%;
+          background: var(--primary-green);
+          color: white;
+          border: none;
+          box-shadow: 0 0 10px var(--primary-green);
+          cursor: pointer;
+          z-index: 2100;
+        }
+
+        #chatbot {
+          display: none;
+          position: fixed;
+          bottom: 100px;
+          right: 30px;
+          width: 320px;
+          height: 400px;
+          border-radius: 15px;
+          background: var(--accent-soft);
+          box-shadow: 0 0 15px var(--primary-green);
+          font-family: 'Poppins', sans-serif;
+          color: var(--primary-brown);
+          flex-direction: column;
+          z-index: 2100;
+        }
+
+        #chatbot-header {
+          padding: 12px;
+          font-weight: 700;
+          font-size: 1.3em;
+          background: linear-gradient(90deg, var(--primary-green), var(--primary-brown));
+          border-radius: 15px 15px 0 0;
+          cursor: pointer;
+          user-select: none;
+          color: white;
+        }
+
+        #chatbot-close {
+          float: right;
+          background: none;
+          border: none;
+          color: white;
+          font-size: 1.2em;
+          cursor: pointer;
+        }
+
+        #chatbot-messages {
+          padding: 10px;
+          height: 320px;
+          overflow-y: auto;
+          background: #faf7f0;
+          color: var(--primary-brown);
+          flex-grow: 1;
+        }
+
+        .chatbot-message {
+          margin-bottom: 10px;
+          padding: 8px 10px;
+          border-radius: 12px;
+          max-width: 75%;
+          word-wrap: break-word;
+        }
+        .user-msg {
+          background-color: var(--primary-green);
+          align-self: flex-end;
+          color: white;
+        }
+        .bot-msg {
+          background-color: var(--primary-brown);
+          align-self: flex-start;
+          color: white;
+        }
+
+        #chatbot-input {
+          background: var(--accent-light);
+          border: none;
+          outline: none;
+          padding: 10px;
+          border-radius: 0 0 15px 15px;
+          font-size: 1.1em;
+          color: var(--primary-brown);
+          width: 100%;
+          box-sizing: border-box;
         }
     </style>
 </head>
@@ -277,12 +350,10 @@
 <p>Innovative Technology for Safer Wildlife & Railways</p>
 
 <section id="mission-research">
-    <div>
-        <span class="icon" style="font-size: 2.25rem;">🦌</span>
+    <div><span class="icon" style="font-size: 2.25rem;">🦌</span>
         <b>A smart sensor-based system to detect and deter animals near railway tracks, preventing collisions.</b>
     </div>
     <br>
-
     <div><span class="icon" style="font-size: 1.7rem;">🛰️</span><b>Input Parameters:</b></div>
     <ul>
         <li>LORA Module - (Sending and receiving signals)</li>
@@ -291,7 +362,6 @@
         <li>Raspberry Pi model 5 – <span style="color: #fddb3a;">Real life implementation</span></li>
         <li>Environmental conditions (affects sensor reliability, IP67/68 enclosures recommended)</li>
     </ul>
-
     <div><span class="icon" style="font-size: 1.7rem;">🔊</span><b>Output Parameters:</b></div>
     <ul>
         <li>Buzzer Activation (infrasonic sound to attract animals)</li>
@@ -332,14 +402,14 @@
 </section>
 
 <!-- Modal for demo prototype video -->
-<div id="demoModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#000c;z-index:1500;justify-content:center;align-items:center;">
-    <div style="background:#111;padding:1.5em 2em;border-radius:20px;box-shadow:0 0 40px #0ff;position:relative;max-width:90vw;">
-        <button onclick="closeDemoModal()" style="position:absolute;top:-20px;right:-20px;background:#ff0066;color:#fff;border:none;font-size:2em;border-radius:50%;width:48px;height:48px;cursor:pointer;">&times;</button>
-        <video controls preload="metadata" autoplay style="max-width:80vw;max-height:70vh;border-radius:12px;box-shadow:0 0 20px #0ff;">
+<div id="demoModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:#000c; z-index:1500; justify-content:center; align-items:center;">
+    <div style="background:#111; padding:1.5em 2em; border-radius:20px; box-shadow:0 0 40px #0ff; position:relative; max-width:90vw;">
+        <button onclick="closeDemoModal()" style="position:absolute; top:-20px; right:-20px; background:#ff0066; color:#fff; border:none; font-size:2em; border-radius:50%; width:48px; height:48px; cursor:pointer;">&times;</button>
+        <video controls preload="metadata" autoplay style="max-width:80vw; max-height:70vh; border-radius:12px; box-shadow:0 0 20px #0ff;">
             <source src="prototype.mp4" type="video/mp4" />
             Your browser does not support the video tag.
         </video>
-        <div style="color:#fff;text-align:center;font-size:1.1em;margin:1em 0 0 0;">Train Track Animal Prevention Prototype</div>
+        <div style="color:#fff; text-align:center; font-size:1.1em; margin:1em 0 0 0;">Train Track Animal Prevention Prototype</div>
     </div>
 </div>
 
@@ -347,135 +417,118 @@
     © 2025 Train Safety Innovations | Built with ❤️ for smarter railways
 </footer>
 
+<button id="chatbot-toggle" aria-label="Open chat" title="Chat with Track Sense">&#128172;</button>
+
+<div id="chatbot" style="display:none; position:fixed; bottom:100px; right:30px; width:320px; height:400px; border-radius:15px; background: var(--accent-soft); box-shadow: 0 0 15px var(--primary-green); font-family: 'Poppins', sans-serif; color: var(--primary-brown); flex-direction: column; z-index:2100;">
+    <div id="chatbot-header" style="padding:12px; font-weight:700; font-size:1.3em; background: linear-gradient(90deg, var(--primary-green), var(--primary-brown)); border-radius:15px 15px 0 0; cursor:pointer; user-select:none; color:white;">
+        Chat with Track Sense
+        <button id="chatbot-close" style="float:right; background:none; border:none; color:white; font-size:1.2em; cursor:pointer;">&times;</button>
+    </div>
+    <div id="chatbot-messages" style="padding:10px; height:320px; overflow-y:auto; background:#faf7f0; color:var(--primary-brown); flex-grow:1;"></div>
+    <input id="chatbot-input" type="text" autocomplete="off" placeholder="Ask me anything..." style="background: var(--accent-light); border:none; outline:none; padding:10px; border-radius:0 0 15px 15px; font-size:1.1em; color: var(--primary-brown); width:100%; box-sizing:border-box;" />
+</div>
+
 <script>
-    // Light/dark mode toggle
+    // Dark mode toggle + sparkles
     const modeToggle = document.getElementById('modeToggle');
+    const sparkleLayer = document.createElement('div');
+    sparkleLayer.className = 'sparkle-layer';
+
+    function addSparkles(count) {
+      sparkleLayer.innerHTML = '';
+      for(let i=0; i<count; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = (Math.random() * 100) + 'vw';
+        sparkle.style.bottom = '0px';
+        sparkle.style.animationDelay = (Math.random() * 3.5) + 's';
+        sparkleLayer.appendChild(sparkle);
+      }
+    }
+
+    document.body.appendChild(sparkleLayer);
+
+    function setMode(isDark) {
+      document.body.classList.toggle('dark-mode', isDark);
+      sparkleLayer.style.display = isDark ? 'block' : 'none';
+      modeToggle.textContent = isDark ? '🌙' : '☀️';
+      if (isDark) addSparkles(50);
+    }
+
     modeToggle.addEventListener('click', () => {
-      document.body.classList.toggle('light-mode');
-      modeToggle.textContent = document.body.classList.contains('light-mode') ? '🌙' : '☀️';
+      setMode(!document.body.classList.contains('dark-mode'));
     });
 
-    // Demo prototype video modal logic
+    setMode(false); // Default to light mode
+
+    // Demo modal functions
     function showPrototypeVideo() {
       document.getElementById('demoModal').style.display = "flex";
     }
     function closeDemoModal() {
       document.getElementById('demoModal').style.display = "none";
     }
-</script>
-<!-- Place this at end of body in your index.html -->
 
-<style>
-    #chatbot {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      width: 320px;
-      font-family: 'Poppins', sans-serif;
-      box-shadow: 0 0 15px #00ffff;
-      border-radius: 15px;
-      background: #111a;
-      color: white;
-      display: flex;
-      flex-direction: column;
-      z-index: 2000;
-    }
-    #chatbot-header {
-      padding: 12px;
-      font-weight: 700;
-      font-size: 1.3em;
-      background: linear-gradient(90deg,#00ffff,#ff00ff);
-      border-radius: 15px 15px 0 0;
-      cursor: pointer;
-      user-select: none;
-    }
-    #chatbot-messages {
-      padding: 10px;
-      height: 280px;
-      overflow-y: auto;
-      flex-grow: 1;
-      background: #222a3a;
-    }
-    .chatbot-message {
-      margin-bottom: 10px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      max-width: 75%;
-      word-wrap: break-word;
-    }
-    .user-msg {
-      background-color: #00ffffcc;
-      align-self: flex-end;
-      color: #000;
-    }
-    .bot-msg {
-      background-color: #ff00ffcc;
-      align-self: flex-start;
-    }
-    #chatbot-input {
-      background: #111a;
-      border: none;
-      outline: none;
-      padding: 10px;
-      border-radius: 0 0 15px 15px;
-      font-size: 1.1em;
-      color: white;
-    }
-</style>
-
-<div id="chatbot">
-    <div id="chatbot-header">Chat with Track Sense</div>
-    <div id="chatbot-messages"></div>
-    <input id="chatbot-input" type="text" autocomplete="off" placeholder="Ask me anything..." />
-</div>
-
-<script>
-    const chatbotHeader = document.getElementById('chatbot-header');
+    // Chatbot popup toggle
+    const chatbotToggle = document.getElementById('chatbot-toggle');
     const chatbot = document.getElementById('chatbot');
+    const chatbotClose = document.getElementById('chatbot-close');
     const chatbotMessages = document.getElementById('chatbot-messages');
     const chatbotInput = document.getElementById('chatbot-input');
 
-    chatbotHeader.addEventListener('click', () => {
-      if (chatbotMessages.style.display === 'none') {
-        chatbotMessages.style.display = 'block';
-        chatbotInput.style.display = 'block';
-      } else {
-        chatbotMessages.style.display = 'none';
-        chatbotInput.style.display = 'none';
-      }
-    });
-
-    chatbotMessages.style.display = 'none';
-    chatbotInput.style.display = 'none';
-
-    const answers = {
-      'what is track sense': 'Track Sense is a smart sensor-based system to detect and deter animals near railway tracks, preventing collisions.',
-      'how does it work': 'It uses LORA modules for signal transmission and LiDAR to detect animals. An infrasonic buzzer scares animals away safely.',
-      'what are input parameters': 'Inputs include LORA modules, LiDAR, power supply, Raspberry Pi model 5, and environmental conditions with enclosures.',
-      'what are output parameters': 'Outputs include buzzer activation, visual alerts, data transmission, and reduced animal presence on tracks.',
-      'who developed this': 'Track Sense is developed by Train Safety Innovations with focus on wildlife conservation and railway safety.',
-      'help': 'You can ask about how the system works, inputs, outputs, or its benefits.'
+    chatbotToggle.onclick = function() {
+      chatbot.style.display = 'flex';
+      chatbotToggle.style.display = 'none';
+      chatbotInput.focus();
     };
 
+    chatbotClose.onclick = function() {
+      chatbot.style.display = 'none';
+      chatbotToggle.style.display = 'block';
+    };
+
+    // Chatbot questions and answers with keyword matching
+    const chatbotAnswers = [
+      { keywords: ['hi', 'hello', 'hey'], answer: 'Hello! How can I assist you with Track Sense today?' },
+      { keywords: ['help'], answer: 'You can ask about how Track Sense works, its inputs, outputs, and implementation details.' },
+      { keywords: ['track sense'], answer: 'Track Sense is a smart sensor system to detect and deter animals near railway tracks, preventing collisions.' },
+      { keywords: ['implement', 'irl', 'real life'], answer: 'Track Sense uses LORA modules and LiDAR sensors deployed along tracks and on trains to detect animals and warn operators.' },
+      { keywords: ['how'], answer: 'Track Sense works by transmitting signals from a train-mounted transmitter to track receivers which detect animals using LiDAR and trigger alerts.' },
+      { keywords: ['input'], answer: 'The input parameters include LORA modules, LiDAR sensors, power supply options, Raspberry Pi hardware, and environmental considerations.' },
+      { keywords: ['output'], answer: 'Outputs include buzzer activation, visual alerts, data logging, and reduced animal presence on railway tracks.' }
+    ];
+
+    function findChatbotAnswer(question) {
+      let q = question.toLowerCase();
+      for (const item of chatbotAnswers) {
+        if (item.keywords.every(k => q.includes(k))) {
+          return item.answer;
+        }
+      }
+      if (q.includes('help')) {
+        return 'You can ask about how Track Sense works, input/output parameters, or its benefits.';
+      }
+      return "Sorry, I don't understand that. Please ask about Track Sense or say 'help'.";
+    }
+
     function addMessage(text, className) {
-      const div = document.createElement('div');
-      div.textContent = text;
-      div.className = 'chatbot-message ' + className;
-      chatbotMessages.appendChild(div);
+      const msg = document.createElement('div');
+      msg.className = 'chatbot-message ' + className;
+      msg.textContent = text;
+      chatbotMessages.appendChild(msg);
       chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
     }
 
     chatbotInput.addEventListener('keydown', e => {
       if (e.key === 'Enter' && chatbotInput.value.trim()) {
-        addMessage(chatbotInput.value.trim(), 'user-msg');
-        const question = chatbotInput.value.trim().toLowerCase();
+        const question = chatbotInput.value.trim();
+        addMessage(question, 'user-msg');
         chatbotInput.value = '';
-        const answer = answers[question] || "Sorry, I don't understand that. Please ask about Track Sense or say 'help'.";
+        const answer = findChatbotAnswer(question);
         setTimeout(() => addMessage(answer, 'bot-msg'), 800);
       }
     });
 </script>
-
 
 </body>
 </html>
